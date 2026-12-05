@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ee">
+  <title>Beautiful Japanese Houses · Historic houses, gardens &amp; satellite views</title>
+  <meta name="description" content="Explore 23 historic Japanese houses, from Hokkaido to Okinawa. Browse the map, learn who lived there, and see each estate in Google Maps satellite imagery.">
+  <link rel="canonical" href="https://iandanforth.github.io/beautiful-japanese-houses/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Beautiful Japanese Houses · Historic houses, gardens &amp; satellite views">
+  <meta property="og:description" content="Explore 23 historic Japanese houses, from Hokkaido to Okinawa. Browse the map, learn who lived there, and see each estate in Google Maps satellite imagery.">
+  <meta property="og:url" content="https://iandanforth.github.io/beautiful-japanese-houses/">
+  <meta property="og:image" content="https://iandanforth.github.io/beautiful-japanese-houses/assets/photos/katsura-imperial-villa.webp">
+  <link rel="icon" href="./assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="./assets/vendor/leaflet.css"><link rel="stylesheet" href="./assets/style.css">
+  <script defer src="./assets/vendor/leaflet.js"></script>
+  <script defer src="./assets/explore.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap nav-bar">
+      <a class="brand" href="./" aria-current="page"><span class="seal" aria-hidden="true" lang="ja">家</span><span>Beautiful Japanese Houses</span></a>
+      <nav aria-label="Main navigation"><a href="./#map">Map</a><a href="./#collection">Houses</a><a href="./#about">About</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <p class="label hero-label"><span class="red-dot"></span>23 historic residences across Japan</p>
+        <h1>Beautiful<br>Japanese<br><em>Houses</em></h1>
+        <p class="hero-description">Samurai compounds, merchants’ mansions and imperial villas. Explore their gardens and architecture and meet the people who lived there.</p>
+        <div class="hero-actions"><a href="#map" class="button primary">Explore the map <span aria-hidden="true">↘</span></a><a href="#collection" class="text-link">Browse houses <span aria-hidden="true">→</span></a></div>
+      </div>
+      <figure class="hero-figure">
+        <a href="houses/katsura-imperial-villa/" class="hero-photo" aria-label="Explore Katsura Imperial Villa"><img src="./assets/photos/katsura-imperial-villa.webp" srcset="./assets/photos/katsura-imperial-villa-card.webp 640w, ./assets/photos/katsura-imperial-villa.webp 1680w" sizes="(max-width: 720px) calc(100vw - 34px), 1240px" alt="The Katsura Imperial Villa across its garden pond, with stepping stones and shaped pines in the foreground" fetchpriority="high" decoding="async"></a>
+        <figcaption><a href="houses/katsura-imperial-villa/">Katsura Imperial Villa <span aria-hidden="true">↗</span></a><span>Kyoto, Japan</span></figcaption>
+      </figure>
+    </section>
+    <section class="atlas-band" id="map">
+      <div class="wrap">
+        <div class="section-heading"><h2>Map of Japan</h2><p>Select a pin or a house in the list to explore. Numbered pins open a list of nearby houses.</p></div>
+        <div class="atlas">
+          <div class="map-panel">
+            <div id="japan-map" aria-label="Interactive map of historic houses in Japan"></div>
+            <noscript><p class="map-message">Use the house links beside the map to explore the collection.</p></noscript>
+            <button id="reset-map" class="map-reset" type="button" hidden>Show all Japan</button>
+          </div>
+          <div class="map-index">
+            <div class="map-index-head">
+              <label for="map-region">Region</label>
+              <select id="map-region" disabled><option value="">All regions</option><option>Hokkaido</option><option>Tohoku</option><option>Kanto</option><option>Chubu</option><option>Kansai</option><option>Chugoku</option><option>Shikoku</option><option>Kyushu</option><option>Okinawa</option></select>
+              <p id="map-count" class="label" aria-live="polite">23 houses</p>
+            </div>
+            <ul class="map-index-list" id="map-list" aria-label="Map locations"><li data-filter-house="aoyama-villa"><a class="map-house" href="houses/aoyama-villa/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Former Aoyama Villa</strong><small>Otaru, Hokkaido</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="honma-residence"><a class="map-house" href="houses/honma-residence/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Former Honma Residence</strong><small>Sakata, Yamagata</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="aoyagi-manor"><a class="map-house" href="houses/aoyagi-manor/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Aoyagi Samurai Manor</strong><small>Semboku, Akita</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="iwasaki-residence"><a class="map-house" href="houses/iwasaki-residence/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Former Iwasaki Residence</strong><small>Tokyo</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="yasuda-residence"><a class="map-house" href="houses/yasuda-residence/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Former Kusuo Yasuda House</strong><small>Tokyo</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="tojo-tei"><a class="map-house" href="houses/tojo-tei/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Tojo-tei</strong><small>Matsudo, Chiba</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="saito-villa"><a class="map-house" href="houses/saito-villa/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Saito Family Summer Villa</strong><small>Niigata</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="ito-family-estate"><a class="map-house" href="houses/ito-family-estate/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Ito Family Estate</strong><small>Niigata</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="seisonkaku"><a class="map-house" href="houses/seisonkaku/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Seisonkaku</strong><small>Kanazawa, Ishikawa</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="nomura-residence"><a class="map-house" href="houses/nomura-residence/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Nomura Samurai Residence</strong><small>Kanazawa, Ishikawa</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="katsura-imperial-villa"><a class="map-house" href="houses/katsura-imperial-villa/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Katsura Imperial Villa</strong><small>Kyoto</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="murin-an"><a class="map-house" href="houses/murin-an/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Murin-an</strong><small>Kyoto</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="hakusa-sonso"><a class="map-house" href="houses/hakusa-sonso/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Hakusa Sonso</strong><small>Kyoto</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="mori-estate"><a class="map-house" href="houses/mori-estate/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Mori Family Estate</strong><small>Hofu, Yamaguchi</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="chofu-mori-residence"><a class="map-house" href="houses/chofu-mori-residence/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Chofu Mori Residence</strong><small>Shimonoseki, Yamaguchi</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="ohashi-residence"><a class="map-house" href="houses/ohashi-residence/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Ohashi Family Residence</strong><small>Kurashiki, Okayama</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="matsusaka-residence"><a class="map-house" href="houses/matsusaka-residence/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Matsusaka Family Residence</strong><small>Takehara, Hiroshima</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="garyu-sanso"><a class="map-house" href="houses/garyu-sanso/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Garyu Sanso</strong><small>Ozu, Ehime</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="kamihaga-residence"><a class="map-house" href="houses/kamihaga-residence/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Kamihaga Residence</strong><small>Uchiko, Ehime</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="tachibana-ohana"><a class="map-house" href="houses/tachibana-ohana/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Tachibana Residence at Ohana</strong><small>Yanagawa, Fukuoka</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="ito-denemon-residence"><a class="map-house" href="houses/ito-denemon-residence/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Former Ito Denemon Residence</strong><small>Iizuka, Fukuoka</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="hosokawa-gyobu-residence"><a class="map-house" href="houses/hosokawa-gyobu-residence/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Former Hosokawa Gyobu Residence</strong><small>Kumamoto</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li><li data-filter-house="nakamura-house"><a class="map-house" href="houses/nakamura-house/"><span class="map-list-dot" aria-hidden="true"></span><span><strong>Nakamura House</strong><small>Kitanakagusuku, Okinawa</small></span><span class="map-row-arrow" aria-hidden="true">↗</span></a></li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap collection" id="collection">
+      <div class="section-heading"><h2>Explore the houses</h2><p>Each house has a history, architectural details and an interactive Google Maps satellite view.</p></div>
+      <div class="filters" id="collection-filters" hidden>
+        <div class="search-field"><label for="house-search">Find a house</label><input id="house-search" type="search" placeholder="Name, city or family"></div>
+        <div><label for="house-region">Region</label><select id="house-region"><option value="">All regions</option><option>Hokkaido</option><option>Tohoku</option><option>Kanto</option><option>Chubu</option><option>Kansai</option><option>Chugoku</option><option>Shikoku</option><option>Kyushu</option><option>Okinawa</option></select></div>
+        <p id="house-count" class="label" aria-live="polite">23 houses</p>
+      </div>
+      <p id="no-matches" class="no-matches" hidden>No houses match your search. Try another name or region.</p>
+      <div class="card-grid" id="house-grid"><article class="card" data-filter-house="aoyama-villa">
+    <a class="card-link" href="houses/aoyama-villa/">
+      <div class="card-media"><img src="./assets/photos/aoyama-villa-card.webp" alt="Peonies in bloom outside the timber and glass facade of the Former Aoyama Villa" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Otaru, Hokkaido</p>
+        <h3>Former Aoyama Villa</h3>
+        <p class="card-description">A timber villa above Otaru’s coast, built with the proceeds of the Hokkaido herring fishery.</p>
+        <div class="card-foot"><span>Merchant villa</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="honma-residence">
+    <a class="card-link" href="houses/honma-residence/">
+      <div class="card-media"><img src="./assets/photos/honma-residence-card.webp" alt="The Honma compound’s black gate and pale street-facing walls" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Sakata, Yamagata</p>
+        <h3>Former Honma Residence</h3>
+        <p class="card-description">A shogunate guesthouse that became the home of one of Japan’s wealthiest landowning families.</p>
+        <div class="card-foot"><span>Merchant residence</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="aoyagi-manor">
+    <a class="card-link" href="houses/aoyagi-manor/">
+      <div class="card-media"><img src="./assets/photos/aoyagi-manor-card.webp" alt="The hipped thatched roof and timber walls of the Aoyagi main house" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Semboku, Akita</p>
+        <h3>Aoyagi Samurai Manor</h3>
+        <p class="card-description">A thatched samurai house behind a black board fence in Kakunodate.</p>
+        <div class="card-foot"><span>Samurai residence</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="iwasaki-residence">
+    <a class="card-link" href="houses/iwasaki-residence/">
+      <div class="card-media"><img src="./assets/photos/iwasaki-residence-card.webp" alt="The Western reception mansion of the Iwasaki estate viewed across the lawn" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Tokyo</p>
+        <h3>Former Iwasaki Residence</h3>
+        <p class="card-description">A Meiji estate where a Japanese residential wing meets a Western reception mansion.</p>
+        <div class="card-foot"><span>Industrialist estate</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="yasuda-residence">
+    <a class="card-link" href="houses/yasuda-residence/">
+      <div class="card-media"><img src="./assets/photos/yasuda-residence-card.webp" alt="Exterior of the former Kusuo Yasuda residence in Sendagi" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Tokyo</p>
+        <h3>Former Kusuo Yasuda House</h3>
+        <p class="card-description">A two-story timber house with a sequence of small gardens on Tokyo’s Hongo plateau.</p>
+        <div class="card-foot"><span>Businessman’s residence</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="tojo-tei">
+    <a class="card-link" href="houses/tojo-tei/">
+      <div class="card-media"><img src="./assets/photos/tojo-tei-card.webp" alt="A low, tiled timber wing of Tojo-tei framed by trees" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Matsudo, Chiba</p>
+        <h3>Tojo-tei</h3>
+        <p class="card-description">The former Mito lord’s hilltop home, with long corridors and a lawn overlooking the Edo River plain.</p>
+        <div class="card-foot"><span>Former daimyo residence</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="saito-villa">
+    <a class="card-link" href="houses/saito-villa/">
+      <div class="card-media"><img src="./assets/photos/saito-villa-card.webp" alt="The wood and tile entrance facade of the Saito summer villa" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Niigata</p>
+        <h3>Saito Family Summer Villa</h3>
+        <p class="card-description">A merchant’s summer residence facing a garden built into the slope of a coastal dune.</p>
+        <div class="card-foot"><span>Merchant villa</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="ito-family-estate">
+    <a class="card-link" href="houses/ito-family-estate/">
+      <div class="card-media"><img src="./assets/photos/ito-family-estate-card.webp" alt="The Ito family estate garden seen from the wooden veranda" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Niigata</p>
+        <h3>Ito Family Estate</h3>
+        <p class="card-description">The seat of a rice-land dynasty in the village of Somi, now the Northern Culture Museum.</p>
+        <div class="card-foot"><span>Landowner’s estate</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="seisonkaku">
+    <a class="card-link" href="houses/seisonkaku/">
+      <div class="card-media"><img src="./assets/photos/seisonkaku-card.webp" alt="The timber buildings of Seisonkaku in Kanazawa" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Kanazawa, Ishikawa</p>
+        <h3>Seisonkaku</h3>
+        <p class="card-description">A retirement villa commissioned for a lord’s mother at the edge of Kenrokuen.</p>
+        <div class="card-foot"><span>Daimyo family villa</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="nomura-residence">
+    <a class="card-link" href="houses/nomura-residence/">
+      <div class="card-media"><img src="./assets/photos/nomura-residence-card.webp" alt="Stonework and greenery in the garden of the Nomura estate" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Kanazawa, Ishikawa</p>
+        <h3>Nomura Samurai Residence</h3>
+        <p class="card-description">A small, densely planted garden on a former samurai estate in Kanazawa’s Nagamachi district.</p>
+        <div class="card-foot"><span>Samurai estate site</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="katsura-imperial-villa">
+    <a class="card-link" href="houses/katsura-imperial-villa/">
+      <div class="card-media"><img src="./assets/photos/katsura-imperial-villa-card.webp" alt="The Katsura Imperial Villa across its garden pond, with stepping stones and shaped pines in the foreground" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Kyoto</p>
+        <h3>Katsura Imperial Villa</h3>
+        <p class="card-description">An imperial retreat on the Katsura River, with staggered timber halls and teahouses around a pond.</p>
+        <div class="card-foot"><span>Imperial villa</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="murin-an">
+    <a class="card-link" href="houses/murin-an/">
+      <div class="card-media"><img src="./assets/photos/murin-an-card.webp" alt="Murin-an’s Japanese main house and garden lawn" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Kyoto</p>
+        <h3>Murin-an</h3>
+        <p class="card-description">A statesman’s Kyoto villa where a garden stream makes the grounds feel like the foothills beyond it.</p>
+        <div class="card-foot"><span>Statesman’s villa</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="hakusa-sonso">
+    <a class="card-link" href="houses/hakusa-sonso/">
+      <div class="card-media"><img src="./assets/photos/hakusa-sonso-card.webp" alt="The garden and timber buildings of Hakusa Sonso" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Kyoto</p>
+        <h3>Hakusa Sonso</h3>
+        <p class="card-description">A Kyoto painter’s house and studio set among the ponds, tea rooms and collected stonework he arranged.</p>
+        <div class="card-foot"><span>Artist’s residence</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="mori-estate">
+    <a class="card-link" href="houses/mori-estate/">
+      <div class="card-media"><img src="./assets/photos/mori-estate-card.webp" alt="The tiled roofs and timber wings of the main Mori residence at Hofu" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Hofu, Yamaguchi</p>
+        <h3>Mori Family Estate</h3>
+        <p class="card-description">A vast former daimyo estate with a castle-like approach, courtyard gardens and a pond below the house.</p>
+        <div class="card-foot"><span>Former daimyo estate</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="chofu-mori-residence">
+    <a class="card-link" href="houses/chofu-mori-residence/">
+      <div class="card-media"><img src="./assets/photos/chofu-mori-residence-card.webp" alt="A view of the Chofu Mori residence and its grounds" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Shimonoseki, Yamaguchi</p>
+        <h3>Chofu Mori Residence</h3>
+        <p class="card-description">A samurai-style mansion set inside white walls in the old castle town of Chofu.</p>
+        <div class="card-foot"><span>Former daimyo residence</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="ohashi-residence">
+    <a class="card-link" href="houses/ohashi-residence/">
+      <div class="card-media"><img src="./assets/photos/ohashi-residence-card.webp" alt="The street frontage of the Ohashi family townhouse in Kurashiki" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Kurashiki, Okayama</p>
+        <h3>Ohashi Family Residence</h3>
+        <p class="card-description">A merchant mansion behind a long gatehouse on a narrow street in Kurashiki.</p>
+        <div class="card-foot"><span>Merchant townhouse</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="matsusaka-residence">
+    <a class="card-link" href="houses/matsusaka-residence/">
+      <div class="card-media"><img src="./assets/photos/matsusaka-residence-card.webp" alt="The tiled gable and wooden lattice of the Matsusaka townhouse" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Takehara, Hiroshima</p>
+        <h3>Matsusaka Family Residence</h3>
+        <p class="card-description">A salt merchant’s townhouse with a curved gable in Takehara’s preserved trading district.</p>
+        <div class="card-foot"><span>Merchant townhouse</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="garyu-sanso">
+    <a class="card-link" href="houses/garyu-sanso/">
+      <div class="card-media"><img src="./assets/photos/garyu-sanso-card.webp" alt="The main villa at Garyu Sanso in Ozu" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Ozu, Ehime</p>
+        <h3>Garyu Sanso</h3>
+        <p class="card-description">A teahouse-inspired villa perched above a bend of the Hiji River.</p>
+        <div class="card-foot"><span>Merchant villa</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="kamihaga-residence">
+    <a class="card-link" href="houses/kamihaga-residence/">
+      <div class="card-media"><img src="./assets/photos/kamihaga-residence-card.webp" alt="The former Kamihaga family residence in Uchiko" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Uchiko, Ehime</p>
+        <h3>Kamihaga Residence</h3>
+        <p class="card-description">A wood-wax merchant’s house and production compound in the hills of Ehime.</p>
+        <div class="card-foot"><span>Merchant residence</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="tachibana-ohana">
+    <a class="card-link" href="houses/tachibana-ohana/">
+      <div class="card-media"><img src="./assets/photos/tachibana-ohana-card.webp" alt="The Tachibana estate and Shoto-en garden in Yanagawa" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Yanagawa, Fukuoka</p>
+        <h3>Tachibana Residence at Ohana</h3>
+        <p class="card-description">A former daimyo estate amid Yanagawa’s canals, with a pine garden facing a grand tatami hall.</p>
+        <div class="card-foot"><span>Former daimyo estate</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="ito-denemon-residence">
+    <a class="card-link" href="houses/ito-denemon-residence/">
+      <div class="card-media"><img src="./assets/photos/ito-denemon-residence-card.webp" alt="The former residence of Ito Denemon in Iizuka" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Iizuka, Fukuoka</p>
+        <h3>Former Ito Denemon Residence</h3>
+        <p class="card-description">A Chikuho coal fortune expressed in tiled wings, a large garden and an Art Nouveau reception room.</p>
+        <div class="card-foot"><span>Industrialist estate</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="hosokawa-gyobu-residence">
+    <a class="card-link" href="houses/hosokawa-gyobu-residence/">
+      <div class="card-media"><img src="./assets/photos/hosokawa-gyobu-residence-card.webp" alt="The curved gable above the entrance of the former Hosokawa Gyobu Residence" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Kumamoto</p>
+        <h3>Former Hosokawa Gyobu Residence</h3>
+        <p class="card-description">An upper-ranking samurai family’s secondary residence, reassembled beside Kumamoto Castle.</p>
+        <div class="card-foot"><span>Samurai residence</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article><article class="card" data-filter-house="nakamura-house">
+    <a class="card-link" href="houses/nakamura-house/">
+      <div class="card-media"><img src="./assets/photos/nakamura-house-card.webp" alt="Red-tiled roofs and limestone walls of the Nakamura House compound" loading="lazy" decoding="async"></div>
+      <div class="card-info">
+        <p class="label card-region">Kitanakagusuku, Okinawa</p>
+        <h3>Nakamura House</h3>
+        <p class="card-description">A Ryukyuan estate with thick limestone walls, red roof tiles and fukugi windbreaks.</p>
+        <div class="card-foot"><span>Ryukyuan headman’s residence</span><span aria-hidden="true">↗</span></div>
+      </div>
+    </a>
+  </article></div>
+    </section>
+    <section class="about" id="about"><div class="wrap about-inner">
+      <h2>About the collection</h2>
+      <div><p>Beautiful Japanese Houses documents historic residential estates and their settings, from Hokkaido to Okinawa. The collection includes large compounds and a few smaller houses whose gardens and walls tell us a great deal about how people lived.</p>
+      <p>House histories and names come from public heritage records, museums and local institutions. Each profile links to its sources and credits its photograph where available. The overview map uses Natural Earth geography and house locations checked against public maps and visitor information. Satellite views are served by Google Maps.</p>
+      <p class="about-credit">Cover image · Photo credit · <a href="https://commons.wikimedia.org/wiki/File:Katsura_Imperial_Villa_in_Spring.jpg">John Chang</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · resized for the web</p></div>
+    </div></section></main>
+  <footer class="footer"><div class="wrap footer-inner">
+    <a class="brand" href="./"><span class="seal" aria-hidden="true" lang="ja">家</span><span>Beautiful Japanese Houses</span></a>
+    <nav aria-label="Footer navigation"><a href="./#map">Map of Japan</a><a href="./#collection">All houses</a></nav>
+  </div></footer>
+</body>
+</html>
